@@ -15,3 +15,13 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 
 .archive-actions{display:flex;align-items:center;gap:8px}.guide-label{font-weight:700;color:var(--accent);font-size:12px}.week-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 20px}.week-day{display:grid;grid-template-columns:108px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.week-day:last-child{border:0}.week-day>strong{font-size:13px;color:var(--muted)}.week-link{display:block;font-size:14px;margin:3px 0}.week-link:hover{text-decoration:underline}.week-link .series-tag{margin-right:8px}.series-tag:hover{text-decoration:underline}
 @media(max-width:600px){.week-day{grid-template-columns:1fr;gap:1px}.week-list{padding:10px 14px}}
+
+/* Playback recovery: use the same audio element so native controls share progress. */
+.player-help{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 16px;font-size:12px;margin:3px auto 0;max-width:100%;min-height:22px}
+.player-help .text-btn{padding:2px 4px;min-height:24px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.player audio:not([controls]){display:none}
+.player audio[controls]{display:block;width:min(100%,560px);height:48px;margin:4px auto}
+.player.collapsed .player-help,.player.collapsed audio{display:none}
+body.playing-ui{padding-bottom:210px}
+@media(max-width:600px){body.playing-ui{padding-bottom:265px}.player-help{gap:4px 8px}.player-help .text-btn{min-height:30px}}
+body.playing-ui:has(.player audio[controls]){padding-bottom:320px}
