@@ -46,13 +46,82 @@ function showPlayer(e){player.hidden=false;document.body.classList.add('playing-
 function setPlayState(on){playing=on;$('toggle').textContent=on?'Ⅱ':'▶';$('toggle').setAttribute('aria-label',on?'暫停':'播放');if(active){document.querySelectorAll('[data-play="'+active.id+'"]').forEach(b=>b.textContent=on?'⏸ 暫停':'▶ 繼續');if('mediaSession'in navigator)navigator.mediaSession.playbackState=on?'playing':'paused'}}
 function setStatus(message=''){ $('player-message').textContent=message; }
 function clearBuffer(){clearTimeout(bufferTimer);bufferTimer=null}
-function nativeControls(show){audio.controls=show;$('native-toggle').textContent=show?'收合原生播放器':'原生播放器';$('native-toggle').setAttribute('aria-expanded',String(show))}
-function waiting(){if(!wantsPlay)return;setStatus('正在載入音訊…');clearBuffer();bufferTimer=setTimeout(()=>{if(wantsPlay&&audio.readyState<3){setStatus('音訊載入較久，可重新載入或直接開啟 MP3。');$('retry-audio').hidden=false}},12000)}
-function playbackFailure(err){clearBuffer();wantsPlay=false;failed=true;setPlayState(false);$('retry-audio').hidden=false;nativeControls(true);const code=audio.error?.code;let msg=err?.name==='NotAllowedError'?'瀏覽器未允許自訂播放，請點原生播放器的播放鍵。':code===2?'音訊串流連線失敗，請重新載入或直接開啟 MP3。':code===3?'瀏覽器無法解碼串流，請試試直接開啟 MP3。':code===4||err?.name==='NotSupportedError'?'瀏覽器無法載入此音訊來源，可直接開啟 MP3。':'未能開始播放，請重新載入或使用原生播放器。';setStatus(msg)}
-function prepareSource(reload=false){if(!active)return;if(!reload&&audio.getAttribute('src'))return;const pos=pendingSeek??(audio.readyState>0?audio.currentTime:Number(progress[active.id]?.time)||0);pendingSeek=progress[active.id]?.complete&&pos>=active.duration_sec-3?0:pos;failed=false;audio.preload='auto';audio.src=safeUrl(active.audio_url);audio.load();$('retry-audio').hidden=true}
-function requestPlay(forceReload=false){if(!active)return;const attempt=++playAttempt;wantsPlay=true;try{prepareSource(forceReload||failed||!!audio.error);waiting();const result=audio.play();if(result&&typeof result.catch==='function')result.catch(err=>{if(attempt!==playAttempt||!wantsPlay)return;playbackFailure(err)})}catch(err){if(attempt===playAttempt)playbackFailure(err)}}
+function nativeControls(show){if(show)offerFullAudio();else if(!failed)$('full-audio').hidden=true;audio.controls=show;$('native-toggle').textContent=show?'收合原生播放器':'原生播放器';$('native-toggle').setAttribute('aria-expanded',String(show))}
+// Only use same-origin files that were shipped with this version.
+const mirrored=new Set([
+  "taiwan-news-2026-12-30.mp3",
+  "frontier-ai-2026-12-30.mp3",
+  "taiwan-news-2026-12-29.mp3",
+  "frontier-ai-2026-12-29.mp3",
+  "taiwan-news-2026-12-28.mp3",
+  "frontier-ai-2026-12-28.mp3",
+  "taiwan-news-2026-12-27.mp3",
+  "frontier-ai-2026-12-27.mp3",
+  "taiwan-news-2026-12-26.mp3",
+  "frontier-ai-2026-12-26.mp3",
+  "taiwan-news-2026-12-25.mp3",
+  "frontier-ai-2026-12-25.mp3",
+  "taiwan-news-2026-12-24.mp3",
+  "frontier-ai-2026-12-24.mp3",
+  "taiwan-news-2026-12-23.mp3",
+  "frontier-ai-2026-12-23.mp3",
+  "taiwan-news-2026-12-22.mp3",
+  "special-2026-12-22.mp3",
+  "frontier-ai-2026-12-22.mp3"
+]);
+let localAudio='', download=null;
+function streamUrl(ep){
+  return mirrored.has(ep.filename) ? new URL('audio/'+encodeURIComponent(ep.filename), location.href).href : safeUrl(ep.audio_url);
+}
+function releaseAudio(){
+  if(download)download.abort();
+  download=null;
+  if(localAudio)URL.revokeObjectURL(localAudio);
+  localAudio='';
+  $('full-audio').hidden=true;
+  $('full-audio').disabled=false;
+}
+function offerFullAudio(){
+  if(active && mirrored.has(active.filename) && !localAudio){
+    $('full-audio').textContent='完整載入（'+(active.size_bytes/1e6).toFixed(1)+' MB）';
+    $('full-audio').hidden=false;
+  }
+}
+async function fetchFullAudio(){
+  if(!active || download)return;
+  const ep=active, controller=new AbortController();
+  pausePlayback();
+  download=controller;
+  $('full-audio').disabled=true;
+  setStatus('正在完整載入本集…');
+  const timeout=setTimeout(()=>controller.abort(),90000);
+  try{
+    const res=await fetch(streamUrl(ep),{signal:controller.signal,cache:'reload'});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const blob=await res.blob();
+    if(download!==controller)return;
+    if(blob.size!==ep.size_bytes)throw Error('音檔不完整');
+    localAudio=URL.createObjectURL(blob.slice(0,blob.size,'audio/mpeg'));
+    download=null;
+    $('full-audio').hidden=true;
+    prepareSource(true);
+    nativeControls(true);
+    setStatus('已完整載入，請按播放。');
+  }catch(err){
+    if(download===controller)setStatus('完整載入失敗，可直接開啟 MP3。');
+  }finally{
+    clearTimeout(timeout);
+    if(download===controller)download=null;
+    if(!download)$('full-audio').disabled=false;
+  }
+}
+$('full-audio').onclick=fetchFullAudio;
+function waiting(){if(!wantsPlay)return;setStatus('正在載入音訊…');clearBuffer();bufferTimer=setTimeout(()=>{if(wantsPlay&&audio.readyState<3){offerFullAudio();setStatus('音訊載入較久，可試試完整載入。');$('retry-audio').hidden=false}},12000)}
+function playbackFailure(err){offerFullAudio();clearBuffer();wantsPlay=false;failed=true;setPlayState(false);$('retry-audio').hidden=false;nativeControls(true);const code=audio.error?.code;let msg=err?.name==='NotAllowedError'?'瀏覽器未允許自訂播放，請點原生播放器的播放鍵。':code===2?'音訊串流連線失敗，請重新載入或直接開啟 MP3。':code===3?'瀏覽器無法解碼串流，請試試直接開啟 MP3。':code===4||err?.name==='NotSupportedError'?'瀏覽器無法載入此音訊來源，可直接開啟 MP3。':'未能開始播放，請重新載入或使用原生播放器。';setStatus(msg+'（'+(code?'媒體錯誤 '+code:err?.name||'播放錯誤')+'）')}
+function prepareSource(reload=false){if(!active)return;if(!reload&&audio.getAttribute('src'))return;const pos=pendingSeek??(audio.readyState>0?audio.currentTime:Number(progress[active.id]?.time)||0);pendingSeek=progress[active.id]?.complete&&pos>=active.duration_sec-3?0:pos;failed=false;audio.preload='auto';audio.src=localAudio||streamUrl(active);audio.load();$('retry-audio').hidden=true}
+function requestPlay(forceReload=false){if(!active)return;if(download){download.abort();download=null;$('full-audio').disabled=false;}const attempt=++playAttempt;wantsPlay=true;try{prepareSource(forceReload||failed||!!audio.error);waiting();const result=audio.play();if(result&&typeof result.catch==='function')result.catch(err=>{if(attempt!==playAttempt||!wantsPlay)return;playbackFailure(err)})}catch(err){if(attempt===playAttempt)playbackFailure(err)}}
 function pausePlayback(){++playAttempt;wantsPlay=false;clearBuffer();audio.pause();setPlayState(false);if(!failed)setStatus('')}
-function loadEpisode(id,autoplay=true,at=null){const e=map.get(id);if(!e)return;if(active?.id===id){if(at!==null)seekTo(at);if(autoplay)requestPlay();return}if(active)updateProgress();pausePlayback();audio.removeAttribute('src');audio.preload='none';audio.load();active=e;currentId=id;failed=false;$('retry-audio').hidden=true;pendingSeek=at!==null?Number(at):(progress[id]?.complete?0:Number(progress[id]?.time)||0);showPlayer(e);$('seek').value=pendingSeek;$('current').textContent=seconds(pendingSeek);persist();if('mediaSession'in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:title(e),artist:'Muse 與林衡',album:e.seriesInfo.name,artwork:e.seriesInfo.cover?[{src:new URL(e.seriesInfo.cover,location.href).href,type:'image/jpeg'}]:[]})}catch{}}if(autoplay)requestPlay();else if(audio.controls)prepareSource()}
+function loadEpisode(id,autoplay=true,at=null){const e=map.get(id);if(!e)return;if(active?.id===id){if(at!==null)seekTo(at);if(autoplay)requestPlay();return}if(active)updateProgress();pausePlayback();releaseAudio();audio.removeAttribute('src');audio.preload='none';active=e;currentId=id;failed=false;$('retry-audio').hidden=true;pendingSeek=at!==null?Number(at):(progress[id]?.complete?0:Number(progress[id]?.time)||0);showPlayer(e);$('seek').value=pendingSeek;$('current').textContent=seconds(pendingSeek);persist();if('mediaSession'in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:title(e),artist:'Muse 與林衡',album:e.seriesInfo.name,artwork:e.seriesInfo.cover?[{src:new URL(e.seriesInfo.cover,location.href).href,type:'image/jpeg'}]:[]})}catch{}}if(audio.controls)offerFullAudio();if(autoplay)requestPlay();else if(audio.controls)prepareSource()}
 function togglePlay(id){if(active?.id===id&&wantsPlay&&!audio.paused){pausePlayback();return}loadEpisode(id,true)}
 function seekTo(v){if(!active)return;const max=Number.isFinite(audio.duration)?audio.duration:active.duration_sec;let t=Math.max(0,Math.min(Number(v)||0,max));if(audio.readyState===0){pendingSeek=t}else{try{if(Math.abs(audio.currentTime-t)>.05)audio.currentTime=t;pendingSeek=null}catch{pendingSeek=t}}$('seek').value=t;$('current').textContent=seconds(t)}
 function forward(step){if(active)seekTo((pendingSeek??audio.currentTime)+step)}
@@ -73,10 +142,10 @@ $('toggle').onclick=()=>wantsPlay&&!audio.paused?pausePlayback():requestPlay();$
 $('speed').value=String(read('speed',1));if(!$('speed').value)$('speed').value='1';$('speed').onchange=()=>{audio.playbackRate=Number($('speed').value);put('speed',Number($('speed').value))};
 $('sleep').onchange=()=>{clearTimeout(timer);timer=null;const mins=Number($('sleep').value);if(mins){toast('已設定 '+mins+' 分鐘後暫停');timer=setTimeout(()=>{pausePlayback();$('sleep').value='0';toast('睡眠定時結束')},mins*60000)}else toast('已取消定時')};
 audio.addEventListener('loadedmetadata',()=>{if(!active||audio.readyState===0)return;if(pendingSeek!==null)seekTo(pendingSeek);if(Number.isFinite(audio.duration)){$('total').textContent=seconds(audio.duration);$('seek').max=audio.duration}try{audio.playbackRate=Number($('speed').value)}catch{}});
-audio.addEventListener('play',()=>{wantsPlay=true;waiting();setPlayState(true)});
-audio.addEventListener('playing',()=>{wantsPlay=true;failed=false;clearBuffer();$('retry-audio').hidden=true;setStatus('');setPlayState(true)});
+audio.addEventListener('play',()=>{if(download){download.abort();download=null;$('full-audio').disabled=false}wantsPlay=true;waiting();setPlayState(true)});
+audio.addEventListener('playing',()=>{wantsPlay=true;failed=false;clearBuffer();if(!audio.controls)$('full-audio').hidden=true;$('retry-audio').hidden=true;setStatus('');setPlayState(true)});
 audio.addEventListener('waiting',waiting);audio.addEventListener('stalled',waiting);
-audio.addEventListener('pause',()=>{if(!audio.paused||wantsPlay&&audio.readyState===0&&!audio.error)return;wantsPlay=false;clearBuffer();setPlayState(false);if(!failed)setStatus('');updateProgress();renderContinue()});
+audio.addEventListener('pause',()=>{if(!audio.paused||wantsPlay&&audio.readyState===0&&!audio.error)return;wantsPlay=false;clearBuffer();setPlayState(false);if(!failed&&!download&&!localAudio)setStatus('');updateProgress();renderContinue()});
 audio.addEventListener('timeupdate',()=>{if(!active||pendingSeek!==null||audio.readyState===0||failed)return;$('seek').value=audio.currentTime;$('current').textContent=seconds(audio.currentTime);if(Date.now()-lastPersist>2000){lastPersist=Date.now();updateProgress();document.querySelectorAll('[data-progress-label="'+active.id+'"]').forEach(x=>x.textContent='收聽至 '+seconds(audio.currentTime));document.querySelectorAll('[data-progress-bar="'+active.id+'"]').forEach(x=>x.style.width=Math.min(100,audio.currentTime/active.duration_sec*100)+'%')}});
 audio.addEventListener('ended',()=>{updateProgress();if(active)progress[active.id]={time:active.duration_sec,complete:true,updated:Date.now()};persist();renderArchive();renderLatest();renderContinue();nextEpisode(true)});
 audio.addEventListener('error',()=>{if(active&&audio.error&&audio.getAttribute('src'))playbackFailure(audio.error)});
