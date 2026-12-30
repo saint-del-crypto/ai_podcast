@@ -91,3 +91,28 @@ gh release create podcasts-v1 /path/to/podcast-github/release-assets/*.mp3 \
 - 封面圖 `cover-frontier-ai.jpg` / `cover-taiwan-news.jpg` 已附在 repo 根目錄，
   RSS 的 itunes:image 會指向它們；想換圖直接覆蓋同名檔案即可。
 - 每天兩集約增加 19 MB 的 Release 附件，這不占 repo 空間，長期放著沒問題。
+
+## V2 聽眾體驗與編輯工作流
+
+網站品牌：晨間讀聲。網站為純 HTML/CSS/JavaScript，不需安裝套件或後端資料庫。
+網址與兩份 RSS 不變；所有既有 MP3 維持原本 Release URL。
+
+- 首頁最新節目、近七日回顧、節目分類與搜尋、單集深連結。
+- 固定播放器：播放、暫停、進度、倒退 15 秒、快轉 30 秒、上一集、下一集、速度、睡眠定時、待播清單。
+- 收藏與收聽進度僅儲存在本機瀏覽器，支援 JSON 匯出／匯入；不同裝置不會自動同步。
+- 支援 Media Session 的瀏覽器可使用系統媒體控制；實際背景播放取決於瀏覽器與作業系統。
+
+### 維護節目內容
+
+`episodes.json` 新增欄位：
+
+- `summary`：每集摘要或收聽導引。
+- `summary_source`：目前為 `title-guide`（依標題整理，非已核實錄音摘要）。依照原稿或逐字稿校對後可改為 `verified`。
+- `tags`：搜尋標籤。
+- `questions`：收聽思考問題。
+- `deep_summary`：可選的完整摘要。
+- `chapters`：章節物件清單，例：`{"start":60,"title":"章節名稱"}`（秒數須依音檔實際校對）。
+- `transcript`：經校對的逐字稿文字。
+- `sources`：核實參考資料，例：`{"title":"文章名稱","url":"https://example.com/"}`。
+
+現有 19 集已加入收聽導引、標籤與思考問題。尚未有已核實的逐字稿、章節及來源，故不虛構細節。取得原始講稿或轉錄文字後可補齊。每次修改 `episodes.json` 後執行 `python3 build_feeds.py`，同時更新 `episodes.js` 及 RSS。

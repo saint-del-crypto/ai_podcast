@@ -32,9 +32,16 @@ for series,(title,desc,cat,cover) in SERIES.items():
         d = datetime.datetime.strptime(ep["date"],"%Y-%m-%d").replace(hour=1,tzinfo=datetime.timezone.utc)
         pub = d.strftime("%a, %d %b %Y %H:%M:%S +0000")  # 台灣時間 09:00
         url = audio_url(ep)
+        guide = ep.get("summary","").strip() or desc
+        if ep.get("summary_source") == "title-guide":
+            guide = "收聽導引（依標題整理，非音檔逐字摘要）："+guide
+        questions = ep.get("questions", [])
+        if questions:
+            guide += "\n\n收聽時可思考：\n" + "\n".join("・"+q for q in questions)
         items.append(f"""    <item>
       <title>{escape(ep['title'])}</title>
-      <description>{escape(desc)}</description>
+      <description>{escape(guide)}</description>
+      <link>{SITE}/#episode={escape(ep["filename"].removesuffix(".mp3"))}</link>
       <pubDate>{pub}</pubDate>
       <guid isPermaLink="false">{escape(url)}</guid>
       <enclosure url="{escape(url)}" length="{ep['size_bytes']}" type="audio/mpeg"/>

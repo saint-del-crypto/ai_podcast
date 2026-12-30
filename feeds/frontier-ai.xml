@@ -14,7 +14,13 @@
     <itunes:category text="Technology"/>
     <item>
       <title>前沿 AI 每日：世界可以被編程，誰來驗證它的物理</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：當虛擬場景變得可以生成、修改與重複實驗，除了看起來合理之外，更重要的問題是：如何判斷其中的物理規律與因果關係是否可信？從世界模型的能力與驗證需求出發，思考模擬結果在真實環境中的適用範圍。
+
+收聽時可思考：
+・生成逼真的世界與遵守物理規律，差別在哪裡？
+・如何設計可重複、可比較的驗證？
+・模擬能力對具身智慧與機器人研究有何意義？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-30</link>
       <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-30.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-30.mp3" length="11499620" type="audio/mpeg"/>
@@ -23,7 +29,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：一分鐘做完，還是十七分鐘做對</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：一分鐘的答案與十七分鐘的推理，代表的是不同的時間、成本與品質取捨。這集標題引導我們思考，模型花更多時間處理任務時，是否真的更容易得到正確結果，以及應該用什麼方式評估推理時間的價值。
+
+收聽時可思考：
+・速度與正確率應如何比較？
+・增加推理時間的收益是否會逐步下降？
+・哪些任務值得投入更多計算資源？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-29</link>
       <pubDate>Tue, 29 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-29.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-29.mp3" length="11225828" type="audio/mpeg"/>
@@ -32,7 +44,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：六天補完千禧年公式，證明還差哪一哩</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：以千禧年數學問題與證明為主題，聚焦快速產出推導與完成嚴格數學證明之間的距離。收聽時可特別留意，發現有用的公式、提出證明策略，以及讓每個推導步驟都能被檢查，分別需要達到什麼標準。
+
+收聽時可思考：
+・公式推導與完整證明的界線是什麼？
+・如何查核 AI 產生的數學論證？
+・什麼證據能支持模型具備更可靠的數學能力？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-28</link>
       <pubDate>Mon, 28 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-28.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-28.mp3" length="12269540" type="audio/mpeg"/>
@@ -41,7 +59,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：它知道錯，卻還是做完</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：模型能察覺錯誤，卻不一定能在後續行為中改正它。這個題目值得從自我監控、行動選擇和任務停止條件三個角度思考：如果系統已經看到風險，為什麼仍可能把原本的計畫繼續執行下去？
+
+收聽時可思考：
+・察覺錯誤與阻止錯誤行為有何差異？
+・代理應何時暫停、回退或請求協助？
+・如何用評估方法區分口頭反省與實際修正？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-27</link>
       <pubDate>Sun, 27 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-27.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-27.mp3" length="13839332" type="audio/mpeg"/>
@@ -50,7 +74,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：改自己的骨架，遞迴自我改進第一次被留出題驗收</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：把模型或系統改進的流程本身交給 AI，會帶來怎樣的遞迴改進能力？本集標題以修改自身骨架、留出題驗收為焦點，適合關注改進是否能泛化到新任務，以及評估是否能避免只對已知題目產生優化。
+
+收聽時可思考：
+・自動改進系統與單次模型更新如何區分？
+・留出題能檢查哪些泛化能力？
+・反覆改進的收益、失敗及限制如何衡量？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-26</link>
       <pubDate>Sat, 26 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-26.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-26.mp3" length="13815140" type="audio/mpeg"/>
@@ -59,7 +89,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：把三百億參數壓進筆電，能力掉在哪裡</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：當大型模型希望在筆電等本地裝置運行，參數規模只是其中一個面向。收聽時可留意模型壓縮、記憶體需求、推理速度與能力保留等問題，思考在有限硬體下取得可用的智慧，究竟需要做出哪些取捨。
+
+收聽時可思考：
+・參數量與實際記憶體需求有何關係？
+・模型縮減後優先測試哪些能力？
+・如何衡量本地推理的速度、品質及可用性？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-25</link>
       <pubDate>Fri, 25 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-25.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-25.mp3" length="11399012" type="audio/mpeg"/>
@@ -68,7 +104,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：把同一層跑兩次，GLM-5.4 的迴圈值多少</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：重複使用同一層的計算，提供了另一種探索模型深度與推理效率的方式。本集標題提到 GLM-5.4 與迴圈設計，適合從參數重用、額外計算成本與模型能力的關聯切入，思考何時反覆計算比增加參數更有效。
+
+收聽時可思考：
+・共享權重與堆疊新層的差別在哪裡？
+・重複計算的新增成本如何評估？
+・如何比較模型在同等資源下的實際能力？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-24</link>
       <pubDate>Thu, 24 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-24.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-24.mp3" length="11854052" type="audio/mpeg"/>
@@ -77,7 +119,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：門檻分岔，邀請制對上能力路由</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：邀請制與能力路由，分別牽涉使用者能否取得模型能力，以及系統如何選擇合適的模型或資源。這集題目可作為理解 AI 產品分層、資源配置與能力可及性的入口，並思考效率、公平與可靠性之間的關係。
+
+收聽時可思考：
+・使用門檻與技術能力應如何分開評估？
+・路由如何依任務選擇適當模型？
+・分層存取對使用者體驗帶來哪些取捨？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-23</link>
       <pubDate>Wed, 23 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-23.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-23.mp3" length="14154212" type="audio/mpeg"/>
@@ -86,7 +134,13 @@
     </item>
     <item>
       <title>前沿 AI 每日：長時程代理與可驗證性的斷層</title>
-      <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
+      <description>收聽導引（依標題整理，非音檔逐字摘要）：長時間執行任務的代理不只需要完成單一步驟，也必須維持目標、處理錯誤並留下可檢查的執行證據。從本集標題出發，可留意長時程能力與可驗證性為何不能相互取代，以及如何可靠地衡量任務是否真的完成。
+
+收聽時可思考：
+・長任務有哪些不同於單輪回答的挑戰？
+・如何留下可查核的中間步驟與結果？
+・如何辨識看似完成與真正達標的差異？</description>
+      <link>https://saint-del-crypto.github.io/ai_podcast/#episode=frontier-ai-2026-12-22</link>
       <pubDate>Tue, 22 Dec 2026 01:00:00 +0000</pubDate>
       <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-22.mp3</guid>
       <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/frontier-ai-2026-12-22.mp3" length="11457380" type="audio/mpeg"/>
