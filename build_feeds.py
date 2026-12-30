@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""依 site/config.js + episodes.json 重新產生 RSS feeds 與 site/episodes.js。
+"""依 config.js + episodes.json 重新產生 RSS feeds 與 episodes.js。
 用法：在本資料夾執行  python3 build_feeds.py
 改了 GitHub 帳號/repo/tag 或新增集數後都要重跑一次。"""
 import json, re, pathlib, datetime
 from xml.sax.saxutils import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent
-cfg_text = (ROOT/"site/config.js").read_text(encoding="utf-8")
+cfg_text = (ROOT/"config.js").read_text(encoding="utf-8")
 def cfg(key):
     m = re.search(rf'{key}:\s*"([^"]+)"', cfg_text)
     if not m: raise SystemExit(f"config.js 找不到 {key}")
@@ -60,16 +60,16 @@ for series,(title,desc,cat,cover) in SERIES.items():
   </channel>
 </rss>
 """
-    for dest in [ROOT/"feeds"/f"{series}.xml", ROOT/"site/feeds"/f"{series}.xml"]:
+    for dest in [ROOT/"feeds"/f"{series}.xml"]:
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(xml,encoding="utf-8")
     print(f"{series}: {len(items)} 集 -> feeds/{series}.xml")
 
-# site/episodes.js：讓網站不用 fetch 也能直接開（file:// 也可預覽）
+# episodes.js：讓網站不用 fetch 也能直接開（file:// 也可預覽）
 data = [{**e, "audio_url": audio_url(e)} for e in eps]
-(ROOT/"site/episodes.js").write_text(
+(ROOT/"episodes.js").write_text(
     "// 由 build_feeds.py 自動產生，請勿手改；改 episodes.json 後重跑。\n"
     "const EPISODES = " + json.dumps(data,ensure_ascii=False,indent=2) + ";\n", encoding="utf-8")
-print("site/episodes.js 已更新")
+print("episodes.js 已更新")
 if "YOUR_" in OWNER+REPO:
     print("⚠ config.js 仍是佔位符（YOUR_GITHUB_USERNAME / YOUR_REPO），換成真實值後請重跑。")

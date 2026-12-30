@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日 Podcast｜前沿 AI 每日 × 台灣大事對話</title>
+<meta name="description" content="每天兩集：最前沿的 AI 能力深挖，與台灣大事對話。主持：Muse 與林衡。">
+<link rel="alternate" type="application/rss+xml" title="前沿 AI 每日 RSS" href="feeds/frontier-ai.xml">
+<link rel="alternate" type="application/rss+xml" title="台灣大事對話 RSS" href="feeds/taiwan-news.xml">
+<style>
+:root{--bg:#0d0c0a;--card:#1a1712;--line:#37301f;--text:#f2ead9;--muted:#b8ab91;--red:#ff5a4e;--gold:#e8b34b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -100px,#3a140f,var(--bg));color:var(--text);
+font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+main{max-width:760px;margin:auto;padding:36px 18px 56px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}h1 .x{color:var(--red)}
+.sub{color:var(--muted);margin-bottom:18px}
+.feeds{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.feeds a{color:var(--gold);border:1px solid var(--line);background:var(--card);border-radius:999px;
+padding:6px 14px;text-decoration:none;font-size:14px}
+.feeds a:hover{border-color:var(--gold)}
+h2{font-size:19px;color:var(--red);letter-spacing:.1em;margin:34px 0 4px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.series-desc{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.ep .meta{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.date{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:600}
+.dur{color:var(--muted);font-size:13px}
+.ep h3{margin:4px 0 10px;font-size:17px;font-weight:600}
+audio{width:100%;height:40px}
+.dl{font-size:13px;color:var(--muted);text-decoration:none}.dl:hover{color:var(--gold)}
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body><main>
+<h1>每日 Podcast <span class="x">/</span> 硬派晨間</h1>
+<div class="sub">每天早上兩集，主持：Muse 與林衡。一集深挖最前沿的 AI 能力，一集用對話聊完台灣大事。直接按播放，或訂閱 RSS 帶著走。</div>
+<div class="feeds">
+  <a href="feeds/frontier-ai.xml">📡 訂閱「前沿 AI 每日」RSS</a>
+  <a href="feeds/taiwan-news.xml">📡 訂閱「台灣大事對話」RSS</a>
+</div>
+<div id="app"></div>
+<footer>音檔託管於 GitHub Releases，網站由 GitHub Pages 提供。RSS 連結可貼到 Apple Podcasts、Spotify 或任何 Podcast App 訂閱。</footer>
+</main>
+<script src="config.js"></script>
+<script src="episodes.js"></script>
+<script>
+const SERIES = [
+  ["frontier-ai","前沿 AI 每日","最前沿的 AI 能力，盡可能詳細：機制、證據、失敗模式、未解問題。"],
+  ["taiwan-news","台灣大事對話","有趣的反覆對話，聊完每天台灣發生的大事。"],
+  ["special","特別集","起點與番外。"],
+];
+const app = document.getElementById("app");
+const fmtDur = s => Math.floor(s/60) + " 分 " + String(s%60).padStart(2,"0") + " 秒";
+for (const [key,name,desc] of SERIES) {
+  const eps = EPISODES.filter(e=>e.series===key).sort((a,b)=>b.date.localeCompare(a.date));
+  if (!eps.length) continue;
+  const sec = document.createElement("section");
+  sec.innerHTML = `<h2>${name}</h2><div class="series-desc">${desc}（共 ${eps.length} 集）</div>`;
+  for (const ep of eps) {
+    const div = document.createElement("div"); div.className="ep";
+    div.innerHTML = `<div class="meta"><span class="date">${ep.date}</span><span class="dur">${fmtDur(ep.duration_sec)}</span></div>
+      <h3></h3><audio controls preload="none" src="${ep.audio_url}"></audio>
+      <a class="dl" href="${ep.audio_url}" download>下載 MP3</a>`;
+    div.querySelector("h3").textContent = ep.title;
+    sec.appendChild(div);
+  }
+  app.appendChild(sec);
+}
+// 同時只播一集
+document.addEventListener("play", e => {
+  document.querySelectorAll("audio").forEach(a => { if (a!==e.target) a.pause(); });
+}, true);
+</script>
+</body></html>

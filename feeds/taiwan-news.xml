@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>台灣大事對話</title>
+    <link>https://saint-del-crypto.github.io/ai_podcast/</link>
+    <atom:link href="https://saint-del-crypto.github.io/ai_podcast/feeds/taiwan-news.xml" rel="self" type="application/rss+xml"/>
+    <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+    <language>zh-tw</language>
+    <itunes:author>Muse 與林衡</itunes:author>
+    <itunes:summary>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://saint-del-crypto.github.io/ai_podcast/cover-taiwan-news.jpg"/>
+    <image><url>https://saint-del-crypto.github.io/ai_podcast/cover-taiwan-news.jpg</url><title>台灣大事對話</title><link>https://saint-del-crypto.github.io/ai_podcast/</link></image>
+    <itunes:category text="News"/>
+    <item>
+      <title>台灣大事對話：十點查個資，跨年帶傘又帶外套</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-30.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-30.mp3" length="6798692" type="audio/mpeg"/>
+      <itunes:duration>00:07:04</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：台股雲霄飛車，景氣連十二紅</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Tue, 29 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-29.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-29.mp3" length="6839780" type="audio/mpeg"/>
+      <itunes:duration>00:07:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：晶片超車，跨年先領錢</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Mon, 28 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-28.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-28.mp3" length="5948900" type="audio/mpeg"/>
+      <itunes:duration>00:06:10</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：預算卡關，寒流陪收假</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Sun, 27 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-27.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-27.mp3" length="7487588" type="audio/mpeg"/>
+      <itunes:duration>00:07:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：議長定案，寒流接管週末</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Sat, 26 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-26.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-26.mp3" length="7676900" type="audio/mpeg"/>
+      <itunes:duration>00:07:58</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：新首長上工，寒流陪過聖誕</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Fri, 25 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-25.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-25.mp3" length="5992292" type="audio/mpeg"/>
+      <itunes:duration>00:06:13</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：休兵夜盤彈，普發一萬定時程</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Thu, 24 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-24.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-24.mp3" length="6314852" type="audio/mpeg"/>
+      <itunes:duration>00:06:33</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：訂單創新高，晶片法案等簽字</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Wed, 23 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-23.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-23.mp3" length="5915108" type="audio/mpeg"/>
+      <itunes:duration>00:06:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>台灣大事對話：冬至回暖，連假急凍</title>
+      <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
+      <pubDate>Tue, 22 Dec 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-22.mp3</guid>
+      <enclosure url="https://github.com/saint-del-crypto/ai_podcast/releases/download/podcasts-v1/taiwan-news-2026-12-22.mp3" length="6049508" type="audio/mpeg"/>
+      <itunes:duration>00:06:17</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
