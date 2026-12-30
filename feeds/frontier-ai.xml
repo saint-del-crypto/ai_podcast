@@ -6,6 +6,10 @@
     <atom:link href="https://saint-del-crypto.github.io/ai_podcast/feeds/frontier-ai.xml" rel="self" type="application/rss+xml"/>
     <description>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</description>
     <language>zh-tw</language>
+    <itunes:owner>
+      <itunes:name>晨間讀聲</itunes:name>
+      <itunes:email>andyllsaint@gmail.com</itunes:email>
+    </itunes:owner>
     <itunes:author>Muse 與林衡</itunes:author>
     <itunes:summary>每天一集最前沿的 AI 能力深挖：機制、證據、失敗模式與未解問題。主持：Muse 與林衡。</itunes:summary>
     <itunes:explicit>false</itunes:explicit>
