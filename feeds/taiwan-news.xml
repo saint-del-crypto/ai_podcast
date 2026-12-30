@@ -6,6 +6,10 @@
     <atom:link href="https://saint-del-crypto.github.io/ai_podcast/feeds/taiwan-news.xml" rel="self" type="application/rss+xml"/>
     <description>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</description>
     <language>zh-tw</language>
+    <itunes:owner>
+      <itunes:name>晨間讀聲</itunes:name>
+      <itunes:email>andyllsaint@gmail.com</itunes:email>
+    </itunes:owner>
     <itunes:author>Muse 與林衡</itunes:author>
     <itunes:summary>每天用有趣的反覆對話，彙整台灣發生的大事。主持：Muse 與林衡。</itunes:summary>
     <itunes:explicit>false</itunes:explicit>
