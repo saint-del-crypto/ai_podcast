@@ -8,31 +8,35 @@
 <link rel="alternate" type="application/rss+xml" title="前沿 AI 每日 RSS" href="feeds/frontier-ai.xml">
 <link rel="alternate" type="application/rss+xml" title="台灣大事對話 RSS" href="feeds/taiwan-news.xml">
 <style>
-:root{--bg:#0d0c0a;--card:#1a1712;--line:#37301f;--text:#f2ead9;--muted:#b8ab91;--red:#ff5a4e;--gold:#e8b34b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -100px,#3a140f,var(--bg));color:var(--text);
-font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
-main{max-width:760px;margin:auto;padding:36px 18px 56px}
-h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}h1 .x{color:var(--red)}
-.sub{color:var(--muted);margin-bottom:18px}
-.feeds{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
-.feeds a{color:var(--gold);border:1px solid var(--line);background:var(--card);border-radius:999px;
-padding:6px 14px;text-decoration:none;font-size:14px}
-.feeds a:hover{border-color:var(--gold)}
-h2{font-size:19px;color:var(--red);letter-spacing:.1em;margin:34px 0 4px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.series-desc{color:var(--muted);font-size:14px;margin:6px 0 12px}
-.ep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+:root{--bg:#faf7f2;--card:#ffffff;--line:#e8e0d4;--text:#1a1a1a;--muted:#8a7f70;--accent:#b07d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{max-width:720px;margin:auto;padding:56px 20px 64px}
+.kicker{font-size:12px;letter-spacing:.35em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+h1{font-family:Georgia,"Songti TC","Noto Serif TC",serif;font-size:42px;font-weight:600;margin:0 0 10px;line-height:1.25}
+.sub{color:#555;font-size:16px;margin-bottom:8px;max-width:560px}
+.rule{border:none;border-top:2px solid var(--text);margin:28px 0 0}
+.feeds{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
+.feeds a{color:var(--text);border:1px solid var(--line);background:var(--card);border-radius:999px;
+padding:7px 16px;text-decoration:none;font-size:14px}
+.feeds a:hover{border-color:var(--accent);color:var(--accent)}
+h2{font-family:Georgia,"Songti TC","Noto Serif TC",serif;font-size:26px;font-weight:600;margin:48px 0 2px}
+.series-desc{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
 .ep .meta{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.date{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:600}
+.date{color:var(--accent);font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.08em}
 .dur{color:var(--muted);font-size:13px}
-.ep h3{margin:4px 0 10px;font-size:17px;font-weight:600}
+.ep h3{font-family:Georgia,"Songti TC","Noto Serif TC",serif;margin:6px 0 12px;font-size:19px;font-weight:600;line-height:1.45}
 audio{width:100%;height:40px}
-.dl{font-size:13px;color:var(--muted);text-decoration:none}.dl:hover{color:var(--gold)}
-footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.dl{font-size:13px;color:var(--muted);text-decoration:none}.dl:hover{color:var(--accent)}
+footer{color:var(--muted);font-size:13px;margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
 </style>
 </head>
 <body><main>
-<h1>每日 Podcast <span class="x">/</span> 硬派晨間</h1>
+<div class="kicker">Daily Podcast</div>
+<h1>每日 Podcast</h1>
 <div class="sub">每天早上兩集，主持：Muse 與林衡。一集深挖最前沿的 AI 能力，一集用對話聊完台灣大事。直接按播放，或訂閱 RSS 帶著走。</div>
+<hr class="rule">
 <div class="feeds">
   <a href="feeds/frontier-ai.xml">📡 訂閱「前沿 AI 每日」RSS</a>
   <a href="feeds/taiwan-news.xml">📡 訂閱「台灣大事對話」RSS</a>
